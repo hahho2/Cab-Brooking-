@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;500;700;800&display=swap");
+
+:root {
+  --primary-color: #10162f;
+  --secondary-color: #f7fbff;
+  --accent-color: #00f5d4;
+  --neon-cyan: #00f5d4;
+  --neon-pink: #ff4ecb;
+  --neon-lime: #c6ff00;
+  --neon-orange: #ff9f1c;
+  --neon-blue: #00bbf9;
+}
+
+body {
+  margin: 0;
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #ecf7ff;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(0, 245, 212, 0.25), transparent 40%),
+    radial-gradient(circle at 85% 15%, rgba(255, 78, 203, 0.22), transparent 42%),
+    radial-gradient(circle at 25% 85%, rgba(198, 255, 0, 0.2), transparent 45%),
+    linear-gradient(130deg, #04070d, #131b3c 45%, #0a142b);
+  background-attachment: fixed;
+}
+
+.neon-app {
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+}
+
+.neon-app::before,
+.neon-app::after {
+  content: "";
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 999px;
+  filter: blur(70px);
+  opacity: 0.45;
+  z-index: -1;
+  animation: blobFloat 14s ease-in-out infinite;
+}
+
+.neon-app::before {
+  background: var(--neon-cyan);
+  top: -80px;
+  left: -70px;
+}
+
+.neon-app::after {
+  background: var(--neon-pink);
+  bottom: -120px;
+  right: -80px;
+  animation-delay: -7s;
+}
+
+.neon-app .bg-primary {
+  background: linear-gradient(125deg, #0d1531, #15254f 55%, #1b3564);
+}
+
+.neon-app .text-primary {
+  color: #f8fdff;
+}
+
+.neon-app .text-accent {
+  color: var(--neon-cyan);
+}
+
+.neon-app .bg-accent {
+  background: linear-gradient(115deg, var(--neon-cyan), var(--neon-blue));
+  color: #051626;
+}
+
+.neon-app .bg-white {
+  background: linear-gradient(140deg, rgba(12, 24, 46, 0.88), rgba(18, 34, 62, 0.78));
+  border: 1px solid rgba(0, 245, 212, 0.28);
+  backdrop-filter: blur(10px);
+}
+
+.neon-app .text-gray-700,
+.neon-app .text-gray-600,
+.neon-app .text-gray-500,
+.neon-app .text-gray-400,
+.neon-app .text-gray-300 {
+  color: #c8dcff;
+}
+
+.neon-app .border-gray-100,
+.neon-app .border-gray-200,
+.neon-app .border-gray-50,
+.neon-app .border-gray-800 {
+  border-color: rgba(0, 245, 212, 0.22);
+}
+
+.neon-app .shadow-lg,
+.neon-app .shadow-xl,
+.neon-app .shadow-2xl {
+  box-shadow:
+    0 10px 30px rgba(5, 8, 20, 0.6),
+    0 0 0 1px rgba(0, 245, 212, 0.1),
+    0 0 24px rgba(0, 245, 212, 0.22);
+}
+
+.neon-app input {
+  background: rgba(9, 18, 40, 0.9);
+  color: #f8fdff;
+  border-color: rgba(0, 245, 212, 0.35);
+}
+
+.neon-app input::placeholder {
+  color: rgba(200, 220, 255, 0.7);
+}
+
+.neon-app button {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.neon-app button:hover {
+  transform: translateY(-1px);
+  filter: saturate(1.15);
+}
+
+.brand-wordmark {
+  font-family: 'Bungee', 'Space Grotesk', sans-serif;
+  letter-spacing: 0.03em;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-lime), var(--neon-orange));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes blobFloat {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(30px, -30px) scale(1.12);
+  }
+}

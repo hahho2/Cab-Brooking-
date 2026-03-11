@@ -1,0 +1,19 @@
+# Node/React
+frontend/node_modules/
+frontend/build/
+
+# Java/Maven
+backend/target/
+
+# Local tools and archives
+.tools/
+*.zip
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Env/secrets
+.env
+.env.*
